@@ -16,6 +16,14 @@ const Header = () => {
     setIsMenuOpen((prevState) => !prevState);
   };
 
+  const navLinks = [
+    { href: '/#about', label: 'О нас' },
+    { href: '/#process', label: 'Процесс работы' },
+    { href: '/#auction', label: 'Аукцион' },
+    { href: '/#calculator', label: 'Таможенный калькулятор' },
+    { href: '/#reviews', label: 'Отзывы' }
+  ];
+
   return (
     <header className="relative px-4 md:px-6 lg:px-8 py-4 flex items-center justify-between">
       {/* Логотип */}
@@ -28,21 +36,15 @@ const Header = () => {
       </Link>
       {/* Меню (Desktop) */}
       <nav className="hidden items-center gap-6 lg:flex">
-        <Link href="/#about" className="font-medium text-primary-foreground transition-colors hover:text-primary">
-          О нас
-        </Link>
-        <Link href="/#process" className="font-medium text-primary-foreground transition-colors hover:text-primary">
-          Процесс работы
-        </Link>
-        <Link href="/#auction" className="font-medium text-primary-foreground transition-colors hover:text-primary">
-          Аукцион
-        </Link>
-        <Link href="/#calculator" className="font-medium text-primary-foreground transition-colors hover:text-primary">
-          Таможенный калькулятор
-        </Link>
-        <Link href="/#reviews" className="font-medium text-primary-foreground transition-colors hover:text-primary">
-          Отзывы
-        </Link>
+        {navLinks.map((link) => (
+          <Link
+            key={link.label}
+            href={link.href}
+            className="font-medium text-primary-foreground transition-colors hover:text-primary"
+          >
+            {link.label}
+          </Link>
+        ))}
       </nav>
       {/* Курс иены (Desktop) */}
       <div className="hidden md:flex items-center gap-2">
@@ -81,25 +83,23 @@ const Header = () => {
       <Button variant="outline" size="sm" onClick={onOpenMenuButtonClick} className="lg:hidden block">
         {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </Button>
+      {/* Overlay */}
+      {isMenuOpen && (
+        <div className="fixed left-0 right-0 top-20 bottom-0 bg-black/40 z-10" onClick={onOpenMenuButtonClick} />
+      )}
       {/* Mobile */}
       {isMenuOpen && (
-        <div className="absolute z-20 bg-background/90 top-full left-0 w-full border-t-2 border-b-2 border-primary flex flex-col p-4 gap-4 lg:hidden">
+        <div className="absolute z-20 bg-background top-full left-0 w-full border-t-2 border-primary flex flex-col p-4 gap-4 lg:hidden">
           {/* Меню */}
-          <Link href="/#about" onClick={onOpenMenuButtonClick} className="font-medium hover:text-primary">
-            О нас
-          </Link>
-          <Link href="/#process" onClick={onOpenMenuButtonClick} className="font-medium hover:text-primary">
-            Процесс работы
-          </Link>
-          <Link href="/#auction" onClick={onOpenMenuButtonClick} className="font-medium hover:text-primary">
-            Аукцион
-          </Link>
-          <Link href="/#calculator" onClick={onOpenMenuButtonClick} className="font-medium hover:text-primary">
-            Таможенный калькулятор
-          </Link>
-          <Link href="/#reviews" onClick={onOpenMenuButtonClick} className="font-medium hover:text-primary">
-            Отзывы
-          </Link>
+          {navLinks.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              className="font-medium text-primary-foreground transition-colors hover:text-primary"
+            >
+              {link.label}
+            </Link>
+          ))}
           {/* Контакты */}
           <div className="flex flex-col gap-2 pt-4 border-t border-primary">
             <div className="flex items-center gap-2">
