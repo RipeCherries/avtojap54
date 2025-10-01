@@ -1,3 +1,9 @@
+import AboutSection from '@/components/about-section';
+
 export default function Home() {
-  return <h1>AVTOJAP54</h1>;
+  return (
+    <>
+      <AboutSection />
+    </>
+  );
 }
