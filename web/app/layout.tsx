@@ -3,6 +3,7 @@ import Header from '@/components/header';
 import { Montserrat } from 'next/font/google';
 import './globals.css';
 import Hero from '@/components/hero/hero';
+import Footer from '@/components/footer';
 
 const montserrat = Montserrat({
   subsets: ['latin', 'cyrillic']
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <Hero />
         {children}
+        <Footer />
       </body>
     </html>
   );
