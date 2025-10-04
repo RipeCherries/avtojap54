@@ -82,7 +82,6 @@ const AuctionSection = () => {
                   полную прозрачность и уверенность в выборе будущего автомобиля.
                 </p>
                 <Button
-                  size="lg"
                   onClick={handleButtonClick}
                   className="w-full cursor-pointer bg-primary px-6 py-3 font-bold text-background sm:w-auto sm:px-8"
                 >
