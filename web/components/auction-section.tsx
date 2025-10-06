@@ -52,10 +52,10 @@ const AuctionSection = () => {
   };
 
   return (
-    <section id="auction" className="relative px-4 py-8 sm:px-6 md:px-8 lg:py-12">
+    <section id="auction" className="relative px-4 pb-8 sm:px-6 md:px-8 lg:px-12 sm:pb-12 md:pb-16">
       {/* Фоновой декоративный элемент */}
       <div
-        className="absolute top-0 right-[30%] hidden h-full w-full bg-contain bg-left bg-no-repeat md:block"
+        className="absolute top-0 right-[25%] hidden 2xl:block h-full w-full bg-contain opacity-50 bg-left bg-no-repeat"
         style={{ backgroundImage: "url('/auction-decorative-element.webp')" }}
       />
       <div className="relative z-10 mx-auto max-w-6xl">
@@ -69,8 +69,8 @@ const AuctionSection = () => {
           </p>
         </div>
         {/* Основной блок */}
-        <Card className="mb-8">
-          <CardContent className="px-4 sm:px-6 md:px-8">
+        <Card>
+          <CardContent>
             <div className="grid items-center gap-6 md:grid-cols-2 md:gap-8">
               {/* Левая часть */}
               <div>
@@ -81,10 +81,7 @@ const AuctionSection = () => {
                   Мы предоставляем прямую ссылку на официальный сайт японского аукциона. Это позволит Вам получить
                   полную прозрачность и уверенность в выборе будущего автомобиля.
                 </p>
-                <Button
-                  onClick={handleButtonClick}
-                  className="w-full cursor-pointer bg-primary px-6 py-3 font-bold text-background sm:w-auto sm:px-8"
-                >
+                <Button onClick={handleButtonClick} className="w-full">
                   <ExternalLink className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
                   Перейти на аукцион
                 </Button>
