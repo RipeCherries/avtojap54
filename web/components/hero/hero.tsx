@@ -19,7 +19,7 @@ const Hero = () => {
   const slides = [{ component: Slide1 }, { component: Slide2 }];
 
   return (
-    <section className="relative h-[500px] w-full overflow-hidden">
+    <section className="relative min-h-[450px] w-full overflow-hidden md:min-h-[500px] lg:min-h-[550px]">
       {slides.map((slide, index) => {
         const SlideComponent = slide.component;
         return (
@@ -36,13 +36,13 @@ const Hero = () => {
           </div>
         );
       })}
-      <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 space-x-2 sm:bottom-8 sm:space-x-3">
+      <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 space-x-2 sm:bottom-6 md:bottom-8 sm:space-x-3">
         {slides.map((_, index) => (
           <button
             key={index}
             onClick={() => setCurrentSlide(index)}
             className={cn(
-              'h-2 w-2 cursor-pointer rounded-full transition-all duration-300 sm:h-3 sm:w-3',
+              'h-2.5 w-2.5 cursor-pointer rounded-full transition-all duration-300 sm:h-3 sm:w-3',
               currentSlide === index ? 'scale-125 bg-white shadow-lg' : 'bg-white/40 hover:scale-110 hover:bg-white/60'
             )}
           />

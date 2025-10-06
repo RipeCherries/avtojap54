@@ -1,59 +1,59 @@
-import { Calculator, Car, Clock, Shield } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Calculator, Car, Clock, Shield } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 const Slide1 = () => {
   const stats = [
-    { icon: Car, value: '100+', label: 'доставленных авто' },
-    { icon: Clock, value: '5 лет', label: 'на рынке' },
-    { icon: Shield, value: '100%', label: 'гарантия качества' }
-  ];
+    { icon: Car, value: "100+", label: "доставленных авто" },
+    { icon: Clock, value: "5 лет", label: "на рынке" },
+    { icon: Shield, value: "100%", label: "гарантия качества" },
+  ]
 
   return (
     <div
       className="relative h-full w-full"
       style={{
         backgroundImage: `url('./slide-1-background.webp')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat'
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
       }}
     >
-      {/* Подложка на фон */}
-      <div className="absolute inset-0 bg-background/70 md:bg-background/50"></div>
-      <div className="relative z-10 flex flex-col justify-center h-full max-w-4xl px-6 sm:px-8">
-        {/* Заголовок */}
-        <h1 className="mb-4 text-3xl font-bold text-primary-foreground sm:mb-6 sm:text-4xl md:text-5xl lg:text-6xl">
+      <div className="absolute inset-0 bg-background/75 md:bg-background/60"></div>
+      <div className="relative z-10 flex flex-col justify-center h-full max-w-5xl px-4 py-6 sm:px-6 sm:py-8 md:px-8 md:py-10 lg:px-12">
+        <h1 className="mb-2 text-2xl font-bold leading-tight text-primary-foreground sm:mb-3 sm:text-3xl md:text-4xl lg:mb-4 lg:text-5xl xl:text-6xl">
           <span className="text-primary">
             Автомобили из Японии
             <br />
           </span>
           под ключ с гарантией
         </h1>
-        {/* Подзаголовок */}
-        <p className="mb-6 max-w-full text-base font-medium text-primary-foreground sm:mb-8 sm:max-w-3xl sm:text-lg lg:text-xl">
+        <p className="mb-3 max-w-full text-sm font-medium leading-relaxed text-primary-foreground sm:mb-4 sm:max-w-2xl sm:text-base md:text-lg lg:mb-5 lg:max-w-3xl lg:text-xl">
           Привозим авто на <span className="font-bold">30%</span> дешевле рынка с японского аукциона
         </p>
-        <div className="mb-8 sm:mb-12">
-          <Button>
+        <div className="mb-4 sm:mb-5 lg:mb-6">
+          <Button className="h-10 text-sm sm:h-11 sm:text-base">
             Получить расчёт
             <Calculator className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
           </Button>
         </div>
-        {/* Факты */}
-        <div className="grid max-w-2xl grid-cols-3 gap-4 sm:gap-8 md:grid-cols-3">
+        <div className="grid max-w-2xl grid-cols-3 gap-2 sm:gap-4 md:gap-6 lg:gap-8">
           {stats.map((stat, i) => (
             <div key={i} className="flex flex-col items-center">
-              <div className="mb-2 rounded-full bg-primary p-2 backdrop-blur-sm sm:mb-3 sm:p-3">
-                <stat.icon className="h-4 w-4 text-background sm:h-6 sm:w-6" />
+              <div className="mb-1.5 rounded-full bg-primary p-2 backdrop-blur-sm sm:mb-2 sm:p-2.5 md:p-3">
+                <stat.icon className="h-4 w-4 text-background sm:h-5 sm:w-5 md:h-6 md:w-6" />
               </div>
-              <div className="text-lg font-bold text-primary-foreground sm:text-2xl">{stat.value}</div>
-              <div className="text-center text-xs font-bold text-primary-foreground sm:text-sm">{stat.label}</div>
+              <div className="text-base font-bold text-primary-foreground sm:text-xl md:text-2xl lg:text-3xl">
+                {stat.value}
+              </div>
+              <div className="text-center text-[10px] font-bold leading-tight text-primary-foreground sm:text-xs md:text-sm">
+                {stat.label}
+              </div>
             </div>
           ))}
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Slide1;
+export default Slide1
