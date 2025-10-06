@@ -1,4 +1,4 @@
-import { Calculator, Car, Clock, Shield } from "lucide-react"
+import { Mail, Car, Clock, Shield } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const Slide1 = () => {
@@ -32,8 +32,8 @@ const Slide1 = () => {
         </p>
         <div className="mb-4 sm:mb-5 lg:mb-6">
           <Button className="h-10 text-sm sm:h-11 sm:text-base">
-            Получить расчёт
-            <Calculator className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
+            Оставить заявку
+            <Mail className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
           </Button>
         </div>
         <div className="grid max-w-2xl grid-cols-3 gap-2 sm:gap-4 md:gap-6 lg:gap-8">
