@@ -1,6 +1,4 @@
-'use client';
-
-import { ExternalLink, Car, Shield, Mail } from 'lucide-react';
+import { ExternalLink, Car, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
