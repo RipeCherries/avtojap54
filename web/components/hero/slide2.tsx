@@ -1,23 +1,24 @@
-"use client"
+'use client';
 
-import { ExternalLink, Car, Shield } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { ExternalLink, Car, Shield, Mail } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 const Slide2 = () => {
   const stats = [
-    { icon: ExternalLink, value: "24/7", label: "доступ к аукциону" },
-    { icon: Car, value: "1000+", label: "авто ежедневно" },
-    { icon: Shield, value: "Полная", label: "прозрачность" },
-  ]
+    { icon: ExternalLink, value: '24/7', label: 'доступ к аукциону' },
+    { icon: Car, value: '1000+', label: 'авто ежедневно' },
+    { icon: Shield, value: 'Полная', label: 'прозрачность' }
+  ];
 
   return (
     <div
       className="relative h-full w-full"
       style={{
         backgroundImage: `url('./slide-2-background.webp')`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
       }}
     >
       <div className="absolute inset-0 bg-background/75 md:bg-background/60"></div>
@@ -34,9 +35,11 @@ const Slide2 = () => {
           реального времени
         </p>
         <div className="mb-4 sm:mb-5 lg:mb-6">
-          <Button className="h-10 text-sm sm:h-11 sm:text-base">
-            Перейти на аукцион
-            <ExternalLink className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
+          <Button asChild className="h-10 text-sm sm:h-11 sm:text-base">
+            <Link href="/#auction" className="inline-flex items-center gap-2">
+              Перейти на аукцион
+              <ExternalLink className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
+            </Link>
           </Button>
         </div>
         <div className="grid max-w-2xl grid-cols-3 gap-2 sm:gap-4 md:gap-6 lg:gap-8">
@@ -56,7 +59,7 @@ const Slide2 = () => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Slide2
+export default Slide2;

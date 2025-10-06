@@ -1,21 +1,22 @@
-import { Mail, Car, Clock, Shield } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Mail, Car, Clock, Shield, Home } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 const Slide1 = () => {
   const stats = [
-    { icon: Car, value: "100+", label: "доставленных авто" },
-    { icon: Clock, value: "5 лет", label: "на рынке" },
-    { icon: Shield, value: "100%", label: "гарантия качества" },
-  ]
+    { icon: Car, value: '100+', label: 'доставленных авто' },
+    { icon: Clock, value: '5 лет', label: 'на рынке' },
+    { icon: Shield, value: '100%', label: 'гарантия качества' }
+  ];
 
   return (
     <div
       className="relative h-full w-full"
       style={{
         backgroundImage: `url('./slide-1-background.webp')`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
       }}
     >
       <div className="absolute inset-0 bg-background/75 md:bg-background/60"></div>
@@ -31,9 +32,11 @@ const Slide1 = () => {
           Привозим авто на <span className="font-bold">30%</span> дешевле рынка с японского аукциона
         </p>
         <div className="mb-4 sm:mb-5 lg:mb-6">
-          <Button className="h-10 text-sm sm:h-11 sm:text-base">
-            Оставить заявку
-            <Mail className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
+          <Button asChild className="h-10 text-sm sm:h-11 sm:text-base">
+            <Link href="/#form" className="inline-flex items-center gap-2">
+              Оставить заявку
+              <Mail className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
+            </Link>
           </Button>
         </div>
         <div className="grid max-w-2xl grid-cols-3 gap-2 sm:gap-4 md:gap-6 lg:gap-8">
@@ -53,7 +56,7 @@ const Slide1 = () => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Slide1
+export default Slide1;
