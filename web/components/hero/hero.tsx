@@ -11,7 +11,7 @@ const Hero = () => {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prevState) => (prevState === 0 ? 1 : 0));
-    }, 5000);
+    }, 10000);
 
     return () => clearInterval(timer);
   }, []);
