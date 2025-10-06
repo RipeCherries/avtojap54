@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import type React from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import { Shield, Clock, Award, Users, Truck, CheckCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -15,11 +16,11 @@ interface IAdvantage {
 const AdvantageCard = ({ icon: Icon, title, description }: IAdvantage) => (
   <Card>
     <CardContent>
-      <div className="flex items-center space-x-4">
-        <Icon className="h-16 w-16 text-primary" />
-        <div className="space-y-2">
-          <h4 className="text-xl font-bold text-primary">{title}</h4>
-          <p>{description}</p>
+      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
+        <Icon className="h-10 w-10 sm:h-12 sm:w-12 lg:h-14 lg:w-14 text-primary flex-shrink-0" />
+        <div className="space-y-1 sm:space-y-2">
+          <h4 className="text-lg sm:text-xl font-bold text-primary">{title}</h4>
+          <p className="text-sm sm:text-base leading-relaxed">{description}</p>
         </div>
       </div>
     </CardContent>
@@ -71,14 +72,14 @@ const AboutSection = () => {
   };
 
   return (
-    <section id="about" className="px-8 py-8">
-      <div className="mb-16 grid items-center gap-12 lg:grid-cols-2">
+    <section id="about" className="px-4 py-8 sm:px-6 md:px-8 lg:px-12 sm:py-12 md:py-16">
+      <div className="mb-8 sm:mb-12 md:mb-16 grid items-center gap-6 sm:gap-8 md:gap-10 lg:gap-12 lg:grid-cols-2">
         {/* Текст */}
-        <div className="space-y-6">
-          <h2 className="text-4xl font-bold text-balance text-primary">
+        <div className="space-y-4 sm:space-y-6">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-balance text-primary">
             Ваш надежный партнер в мире японских автомобилей
           </h2>
-          <div className="space-y-4 text-lg leading-relaxed text-primary-foreground text-justify">
+          <div className="space-y-3 sm:space-y-4 text-base sm:text-lg leading-relaxed text-primary-foreground">
             <p>
               Мы специализируемся на покупке и доставке автомобилей с аукционов Японии. Наша команда экспертов обладает
               глубокими знаниями японского автомобильного рынка и многолетним опытом работы с аукционными домами.
@@ -91,25 +92,25 @@ const AboutSection = () => {
           </div>
         </div>
         {/* Картинка */}
-        <div className="relative aspect-[2/1] overflow-hidden rounded-xl bg-card">
+        <div className="relative aspect-video sm:aspect-[16/10] lg:aspect-[2/1] overflow-hidden rounded-xl bg-card">
           <Image
             src="/about-section-decorative-element.webp"
             alt="Японские автомобили на аукционе"
             fill
             className="object-cover"
-            sizes="(max-width: 1024px) 100vw, 50vw"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 50vw"
             priority
           />
         </div>
       </div>
-      {/* Преимущества (Desktop) */}
-      <div className="hidden md:grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {/* Преимущества (Desktop and Tablet) */}
+      <div className="hidden sm:grid gap-4 sm:gap-5 md:gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {advantages.map((advantage, index) => (
           <AdvantageCard key={index} {...advantage} />
         ))}
       </div>
       {/* Преимущества (Mobile) */}
-      <div className="block md:hidden">
+      <div className="block sm:hidden">
         <div className="relative">
           <div className="overflow-hidden">
             <div
@@ -117,30 +118,41 @@ const AboutSection = () => {
               style={{ transform: `translateX(-${currentSlide * 100}%)` }}
             >
               {advantages.map((advantage, index) => (
-                <div key={index} className="w-full flex-shrink-0 px-2">
+                <div key={index} className="w-full flex-shrink-0">
                   <AdvantageCard {...advantage} />
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="mt-4 flex items-center justify-between">
-            <Button variant="outline" onClick={prevSlide} className="h-10 w-10 border-2 border-primary bg-transparent">
-              <ChevronLeft className="h-4 w-4 text-primary" />
+          <div className="mt-6 flex items-center justify-between gap-4">
+            <Button
+              variant="outline"
+              onClick={prevSlide}
+              className="h-10 w-10 bg-transparent"
+              aria-label="Предыдущее преимущество"
+            >
+              <ChevronLeft className="h-5 w-5 text-primary" />
             </Button>
-            <div className="flex space-x-2">
+            <div className="flex gap-2">
               {advantages.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => setCurrentSlide(index)}
-                  className={`h-2 w-2 rounded-full transition-colors ${
+                  className={`cursor-pointer h-2.5 w-2.5 rounded-full transition-colors ${
                     index === currentSlide ? 'bg-primary' : 'bg-white'
                   }`}
+                  aria-label={`Перейти к преимуществу ${index + 1}`}
                 />
               ))}
             </div>
-            <Button variant="outline" onClick={nextSlide} className="h-10 w-10 border-2 border-primary bg-transparent">
-              <ChevronRight className="h-4 w-4 text-primary" />
+            <Button
+              variant="outline"
+              onClick={nextSlide}
+              className="h-10 w-10 bg-transparent"
+              aria-label="Следующее преимущество"
+            >
+              <ChevronRight className="h-5 w-5 text-primary" />
             </Button>
           </div>
         </div>
