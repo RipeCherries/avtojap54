@@ -6,28 +6,40 @@ const Reviews = defineType({
   type: 'document',
   fields: [
     defineField({
-      name: 'photo',
-      title: 'Фото',
-      type: 'image',
-      description: 'Фото для отзыва',
-      options: { hotspot: true },
-      fields: [
+      name: 'photos',
+      title: 'Галерея фотографий',
+      type: 'array',
+      description: 'Одно или несколько фото для отзыва',
+      of: [
         {
-          name: 'alt',
-          title: 'Alt текст',
-          type: 'string',
-          description: 'Короткое описание изображения для доступности',
-          validation: (Rule) => Rule.required(),
+          type: 'image',
+          options: { hotspot: true },
+          fields: [
+            {
+              name: 'alt',
+              title: 'Alt текст',
+              type: 'string',
+              description: 'Короткое описание изображения для доступности',
+              validation: (Rule) => Rule.required().error('Укажите alt-текст изображения'),
+            },
+          ],
         },
       ],
-      validation: (Rule) => Rule.required(),
+      validation: (Rule) => Rule.required().min(1).error('Добавьте хотя бы одно фото'),
     }),
     defineField({
       name: 'name',
       title: 'Имя',
       type: 'string',
-      description: 'Имя получателя автомобиля (Максимум 30 символов)',
+      description: 'Имя получателя автомобиля (максимум 30 символов)',
       validation: (Rule) => Rule.required().max(30),
+    }),
+    defineField({
+      name: 'car',
+      title: 'Автомобиль',
+      type: 'string',
+      description: 'Название автомобиля (например, Toyota Camry)',
+      validation: (Rule) => Rule.required().max(50),
     }),
     defineField({
       name: 'stars',
@@ -50,9 +62,9 @@ const Reviews = defineType({
       name: 'publishedAt',
       title: 'Дата отзыва',
       type: 'date',
-      description: 'На сайте будет отображаться только месяц и год, поэтому дату можете выбрать любую',
+      description: 'Выберите месяц и год отзыва (день можно не указывать)',
       options: {
-        dateFormat: 'DD-MM-YYYY',
+        dateFormat: 'YYYY-MM',
       },
       validation: (Rule) => Rule.required(),
     }),
@@ -60,13 +72,14 @@ const Reviews = defineType({
   preview: {
     select: {
       title: 'name',
-      media: 'photo',
+      media: 'photos.0', // показываем первое фото
       stars: 'stars',
+      car: 'car',
     },
     prepare(selection) {
-      const { title, media, stars } = selection;
+      const { title, media, stars, car } = selection;
       return {
-        title: `${title} - ${stars}★`,
+        title: `${title} (${car}) - ${stars}★`,
         media,
       };
     },
