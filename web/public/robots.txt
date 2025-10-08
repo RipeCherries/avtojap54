@@ -1,0 +1,20 @@
+# robots.txt for AvtoJap 54
+
+User-agent: *
+Allow: /
+
+# Sitemap for search engines
+Sitemap: https://avtojap54.ru/sitemap.xml
+
+# Crawling delay to avoid server overload
+Crawl-delay: 10
+
+# Extra hints for major bots
+User-agent: Yandex
+Allow: avtojap54.ru
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
