@@ -10,7 +10,7 @@ export async function POST(req: Request) {
 
     await resend.emails.send({
       from: 'onboarding@resend.dev',
-      to: 'alexegoshin0403@yandex.ru',
+      to: 'avtojap54@gmail.com',
       subject: 'Новая заявка с сайта',
       html: `
         <h2>Новая заявка с сайта</h2>
