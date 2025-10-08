@@ -35,7 +35,7 @@ export default function NotFound() {
         <div className="flex justify-center md:justify-end order-1 md:order-2">
           <div className="relative w-full max-w-[280px] sm:max-w-[400px] md:max-w-[500px] lg:max-w-[600px] aspect-[3/2]">
             <Image
-              src="/test2.png"
+              src="/not-found-decorative-element.webp"
               alt="Сломанный японский автомобиль 404"
               fill
               className="rounded-lg object-contain"
