@@ -1,0 +1,16 @@
+{
+  "name": "AvtoJap 54 – Японские авто под ключ в РФ",
+  "short_name": "AvtoJap 54",
+  "description": "Покупаем японские автомобили на аукционах и доставляем их в Россию быстро, безопасно и выгодно.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#cc0000",
+  "categories": ["автомобили", "аукционы", "импорт", "услуги"],
+  "related_applications": [],
+  "prefer_related_applications": false
+}
