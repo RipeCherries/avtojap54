@@ -81,10 +81,10 @@ const PhotoCarousel = ({
   <div className="relative h-56 w-full sm:h-64 md:h-72 lg:h-80">
     {photos?.length > 0 && (
       <Image
-        src={urlFor(photos[currentIndex].asset).width(600).url() || '/placeholder.svg'}
+        src={urlFor(photos[currentIndex].asset).width(600).url()}
         alt={photos[currentIndex].alt}
         fill
-        className="object-cover"
+        className="object-contain"
       />
     )}
 
