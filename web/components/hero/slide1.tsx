@@ -21,9 +21,9 @@ const Slide1 = () => {
     >
       <div className="absolute inset-0 bg-background/75 md:bg-background/60"></div>
       <div className="relative z-10 flex flex-col justify-center h-full max-w-5xl px-4 py-6 sm:px-6 sm:py-8 md:px-8 md:py-10 lg:px-12">
-        <h1 className="mb-2 text-2xl font-bold leading-tight text-primary-foreground sm:mb-3 sm:text-3xl md:text-4xl lg:mb-4 lg:text-5xl xl:text-6xl">
+        <h1 className="mb-2 text-2xl font-bold leading-tight text-primary-foreground sm:mb-3 sm:text-3xl md:text-4xl lg:mb-4 lg:text-5xl xl:text-5xl">
           <span className="text-primary">
-            Автомобили из Японии
+            Автомобили с аукциона Японии
             <br />
           </span>
           под ключ с гарантией

@@ -42,7 +42,7 @@ const Header = () => {
               <h1 className="text-xs sm:text-sm md:text-base lg:text-lg font-bold text-primary leading-tight">
                 AVTOJAP 54
               </h1>
-              <p className="text-[10px] sm:text-xs md:text-sm text-primary-foreground leading-tight">авто из Японии</p>
+              <p className="text-[10px] sm:text-xs md:text-sm text-primary-foreground leading-tight">авто с аукциона Японии</p>
             </div>
           </Link>
 
