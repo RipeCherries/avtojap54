@@ -31,14 +31,12 @@ export const metadata = {
   metadataBase: new URL('https://avtojap54.ru'),
   openGraph: {
     title: 'AvtoJap 54 – Японские авто под ключ в РФ',
-    description:
-      'Покупаем авто на аукционах Японии и доставляем в Россию под ключ. Надёжно, быстро и выгодно.',
+    description: 'Покупаем авто на аукционах Японии и доставляем в Россию под ключ. Надёжно, быстро и выгодно.',
     url: 'https://avtojap54.ru',
     siteName: 'AvtoJap 54',
     locale: 'ru_RU',
-    type: 'website',
+    type: 'website'
   },
-  themeColor: '#ffffff',
   alternates: {
     canonical: 'https://avtojap54.ru'
   },
