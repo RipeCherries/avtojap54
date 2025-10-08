@@ -41,7 +41,12 @@ const Footer = () => {
                 priority
               />
             </a>
-            <a href="" target="_blank" rel="noopener noreferrer" className="transition-opacity hover:opacity-80">
+            <a
+              href="https://t.me/avtojap54"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-opacity hover:opacity-80"
+            >
               <Image
                 src="/tg-logo.webp"
                 alt="Контакт Telegram"

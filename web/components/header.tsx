@@ -93,7 +93,12 @@ const Header = () => {
               >
                 <Image src="/vk-logo.webp" alt="Сообщество Вконтакте" width={32} height={32} priority />
               </a>
-              <a href="" target="_blank" rel="noopener noreferrer" className="transition-opacity hover:opacity-80">
+              <a
+                href="https://t.me/avtojap54"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-opacity hover:opacity-80"
+              >
                 <Image src="/tg-logo.webp" alt="Контакт Telegram" width={32} height={32} priority />
               </a>
               <a
@@ -181,7 +186,12 @@ const Header = () => {
                     className="w-7 h-7 sm:w-8 sm:h-8"
                   />
                 </a>
-                <a href="" target="_blank" rel="noopener noreferrer" className="transition-opacity hover:opacity-80">
+                <a
+                  href="https://t.me/avtojap54"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-opacity hover:opacity-80"
+                >
                   <Image
                     src="/tg-logo.webp"
                     alt="Контакт Telegram"
