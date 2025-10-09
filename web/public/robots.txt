@@ -6,12 +6,12 @@ Allow: /
 # Sitemap for search engines
 Sitemap: https://avtojap54.ru/sitemap.xml
 
-# Crawling delay to avoid server overload
-Crawl-delay: 10
+# Crawling delay (moderate)
+Crawl-delay: 3
 
 # Extra hints for major bots
 User-agent: Yandex
-Allow: avtojap54.ru
+Allow: /
 
 User-agent: Googlebot
 Allow: /
