@@ -1,5 +1,15 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Separator } from '@/components/ui/separator';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Политика конфиденциальности',
+  description:
+    'Политика конфиденциальности персональных данных сайта AvtoJap 54. Информация о сборе, обработке и защите персональных данных пользователей.',
+  alternates: {
+    canonical: 'https://avtojap54.ru/privacy-policy'
+  }
+};
 
 const PrivacyPolicyPage = () => {
   return (

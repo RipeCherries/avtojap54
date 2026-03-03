@@ -139,7 +139,7 @@ const Footer = () => {
       {/* Нижняя часть футера */}
       <div className="mt-8 border-t border-background/20 pt-6 sm:mt-10 sm:pt-7 lg:mt-12 lg:pt-8">
         <div className="flex flex-col items-center justify-between space-y-3 text-center sm:flex-row sm:space-y-0 sm:text-left">
-          <div className="text-xs sm:text-sm">© 2025 AVTOJAP 54. Все права защищены.</div>
+          <div className="text-xs sm:text-sm">&copy; {new Date().getFullYear()} AVTOJAP 54. Все права защищены.</div>
           <a href="/privacy-policy" className="text-xs transition-opacity hover:opacity-80 sm:text-sm">
             Политика конфиденциальности
           </a>

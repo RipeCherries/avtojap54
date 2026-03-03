@@ -39,7 +39,7 @@ const CalculatorSection = () => {
   ];
 
   return (
-    <section id="auction" className="relative px-4 pb-8 sm:px-6 md:px-8 lg:px-12 sm:pb-12 md:pb-16">
+    <section id="calculator" className="relative px-4 pb-8 sm:px-6 md:px-8 lg:px-12 sm:pb-12 md:pb-16">
       {/* Фоновой декоративный элемент */}
       <div
         className="absolute top-0 left-0 hidden 2xl:block h-full w-full bg-contain opacity-50 bg-right bg-no-repeat"

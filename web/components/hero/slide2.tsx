@@ -21,13 +21,13 @@ const Slide2 = () => {
     >
       <div className="absolute inset-0 bg-background/75 md:bg-background/60"></div>
       <div className="relative z-10 flex flex-col justify-center h-full max-w-5xl px-4 py-6 sm:px-6 sm:py-8 md:px-8 md:py-10 lg:px-12">
-        <h1 className="mb-2 text-2xl font-bold leading-tight text-primary-foreground sm:mb-3 sm:text-3xl md:text-4xl lg:mb-4 lg:text-5xl xl:text-6xl">
+        <h2 className="mb-2 text-2xl font-bold leading-tight text-primary-foreground sm:mb-3 sm:text-3xl md:text-4xl lg:mb-4 lg:text-5xl xl:text-6xl">
           <span className="text-primary">
             Прозрачность
             <br />
           </span>
           на каждом этапе
-        </h1>
+        </h2>
         <p className="mb-3 max-w-full text-sm font-medium leading-relaxed text-primary-foreground sm:mb-4 sm:max-w-2xl sm:text-base md:text-lg lg:mb-5 lg:max-w-3xl lg:text-xl">
           Ознакомьтесь с японскими аукционами: выберите автомобиль, изучите его историю и текущее состояние в режиме
           реального времени
